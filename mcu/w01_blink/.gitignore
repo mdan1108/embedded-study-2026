@@ -1,0 +1,8 @@
+*.o
+*.elf
+*.hex
+*.bin
+*.map
+main.i
+main.s
+flash_dump.bin
