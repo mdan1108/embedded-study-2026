@@ -1,0 +1,5 @@
+[wokwi]
+version = 1
+firmware = 'debug.hex'
+elf = 'debug.elf'
+gdbServerPort = 3333

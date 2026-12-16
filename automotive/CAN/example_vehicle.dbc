@@ -1,0 +1,99 @@
+VERSION "1.0"
+
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	BA_DEF_DEF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+
+BS_:
+
+BU_: ECU_Engine ECU_Body ECU_Dashboard ECU_Battery
+
+VAL_TABLE_ GearPosition 0 "P" 1 "R" 2 "N" 3 "D" 7 "Invalid" ;
+
+
+BO_ 256 EngineData: 8 ECU_Engine
+ SG_ EngineSpeed : 0|16@1+ (0.25,0) [0|16383.75] "rpm" ECU_Dashboard,ECU_Body
+ SG_ CoolantTemp : 16|8@1+ (1,-40) [-40|215] "degC" ECU_Dashboard
+ SG_ ThrottlePos : 24|8@1+ (0.4,0) [0|100] "%" ECU_Body
+ SG_ EngineTorque : 32|16@1- (0.1,0) [-3276.8|3276.7] "Nm" ECU_Body
+ SG_ EngineRunning : 48|1@1+ (1,0) [0|1] "" ECU_Dashboard,ECU_Body
+ SG_ AliveCounter : 52|4@1+ (1,0) [0|15] "" ECU_Body
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" ECU_Body
+
+BO_ 288 VehicleSpeed: 4 ECU_Body
+ SG_ WheelSpeedFL : 7|12@0+ (0.1,0) [0|409.5] "km/h" ECU_Dashboard
+ SG_ WheelSpeedFR : 11|12@0+ (0.1,0) [0|409.5] "km/h" ECU_Dashboard
+ SG_ GearPos : 24|3@1+ (1,0) [0|7] "" ECU_Dashboard
+
+BO_ 512 BodyStatus: 2 ECU_Body
+ SG_ DoorFL_Open : 0|1@1+ (1,0) [0|1] "" ECU_Dashboard
+ SG_ DoorFR_Open : 1|1@1+ (1,0) [0|1] "" ECU_Dashboard
+ SG_ DoorRL_Open : 2|1@1+ (1,0) [0|1] "" ECU_Dashboard
+ SG_ DoorRR_Open : 3|1@1+ (1,0) [0|1] "" ECU_Dashboard
+ SG_ TurnSignal : 4|2@1+ (1,0) [0|3] "" ECU_Dashboard
+ SG_ HeadlightMode : 8|2@1+ (1,0) [0|3] "" ECU_Dashboard
+
+BO_ 2566844672 BatteryInfo: 8 ECU_Battery
+ SG_ MuxSelector M : 0|8@1+ (1,0) [0|255] "" ECU_Dashboard
+ SG_ PackVoltage m0 : 8|16@1+ (0.01,0) [0|655.35] "V" ECU_Dashboard
+ SG_ PackCurrent m0 : 24|16@1- (0.1,0) [-3276.8|3276.7] "A" ECU_Dashboard
+ SG_ StateOfCharge m0 : 40|8@1+ (0.5,0) [0|100] "%" ECU_Dashboard
+ SG_ CellTempMin m1 : 8|8@1+ (1,-40) [-40|215] "degC" ECU_Dashboard
+ SG_ CellTempMax m1 : 16|8@1+ (1,-40) [-40|215] "degC" ECU_Dashboard
+ SG_ CellVoltMin m1 : 24|16@1+ (0.001,0) [0|65.535] "V" ECU_Dashboard
+ SG_ CellVoltMax m1 : 40|16@1+ (0.001,0) [0|65.535] "V" ECU_Dashboard
+
+
+
+CM_ "Example DBC for learning: a small fictional vehicle network with 4 ECUs.";
+CM_ BU_ ECU_Engine "Engine control unit";
+CM_ BU_ ECU_Body "Body control module, also computes wheel speed";
+CM_ BU_ ECU_Dashboard "Instrument cluster";
+CM_ BU_ ECU_Battery "Battery management system (extended 29-bit ID)";
+CM_ BO_ 256 "0x100 - Engine data, Intel (little-endian) byte order, 10 ms cycle";
+CM_ BO_ 288 "0x120 - Wheel speeds, Motorola (big-endian) byte order, 20 ms cycle";
+CM_ BO_ 512 "0x200 - Door, turn signal and lights status";
+CM_ BO_ 2566844672 "Extended ID 0x18FEF100 (bit 31 set in DBC = extended frame). Multiplexed: MuxSelector picks the page.";
+CM_ SG_ 256 EngineSpeed "Physical = raw * 0.25 rpm";
+CM_ SG_ 256 CoolantTemp "Physical = raw - 40 degC";
+CM_ SG_ 256 EngineTorque "Signed 16-bit, negative = engine braking";
+CM_ SG_ 256 AliveCounter "Increments 0..15 every frame; receivers detect lost frames";
+CM_ SG_ 256 Checksum "Simple XOR of bytes 0..6";
+CM_ SG_ 2566844672 MuxSelector "0 = pack summary page, 1 = cell statistics page";
+
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 10000;
+BA_DEF_ BO_ "GenMsgSendType" ENUM "Cyclic","Event","IfActive";
+BA_DEF_ BO_ "VFrameFormat" ENUM "StandardCAN","ExtendedCAN","reserved","J1939PG";
+BA_DEF_ SG_ "GenSigStartValue" INT 0 65535;
+BA_DEF_ "BusType" STRING ;
+BA_DEF_ "Baudrate" INT 0 1000000;
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_DEF_DEF_ "GenMsgSendType" "Cyclic";
+BA_DEF_DEF_ "VFrameFormat" "StandardCAN";
+BA_DEF_DEF_ "GenSigStartValue" 0;
+BA_DEF_DEF_ "BusType" "CAN";
+BA_DEF_DEF_ "Baudrate" 500000;
+BA_ "BusType" "CAN";
+BA_ "Baudrate" 500000;
+BA_ "GenMsgCycleTime" BO_ 256 10;
+BA_ "GenMsgCycleTime" BO_ 288 20;
+BA_ "GenMsgCycleTime" BO_ 512 100;
+BA_ "GenMsgSendType" BO_ 512 1;
+BA_ "GenMsgCycleTime" BO_ 2566844672 100;
+BA_ "VFrameFormat" BO_ 2566844672 1;
+BA_ "GenSigStartValue" SG_ 256 CoolantTemp 40;
+
+VAL_ 288 GearPos 0 "P" 1 "R" 2 "N" 3 "D" 7 "Invalid" ;
+VAL_ 512 TurnSignal 0 "Off" 1 "Left" 2 "Right" 3 "Hazard" ;
+VAL_ 512 HeadlightMode 0 "Off" 1 "Parking" 2 "LowBeam" 3 "HighBeam" ;
+VAL_ 256 EngineRunning 0 "Stopped" 1 "Running" ;
+VAL_ 2566844672 MuxSelector 0 "PackSummary" 1 "CellStats" ;
+
