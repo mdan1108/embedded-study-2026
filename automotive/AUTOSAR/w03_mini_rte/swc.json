@@ -1,0 +1,34 @@
+{
+  "data_elements": {
+    "CoolantTemp": "sint16",
+    "FanDuty": "uint8"
+  },
+  "swcs": {
+    "TempSensor": {
+      "provides": ["CoolantTemp"],
+      "requires": [],
+      "runnables": [{"name": "TempSensor_Run10ms", "access": "explicit"}]
+    },
+    "FanCtrl": {
+      "provides": ["FanDuty"],
+      "requires": ["CoolantTemp"],
+      "runnables": [{"name": "FanCtrl_Run10ms", "access": "explicit"}]
+    },
+    "FanAct": {
+      "provides": [],
+      "requires": ["FanDuty"],
+      "runnables": [{"name": "FanAct_Run10ms", "access": "explicit"}]
+    },
+    "FanDiag": {
+      "provides": [],
+      "requires": ["CoolantTemp"],
+      "runnables": [{"name": "FanDiag_Run100ms", "access": "explicit"}]
+    }
+  },
+  "tasks": [
+    {"name": "Task_10ms",  "period_ms": 10,  "priority": 2,
+     "runnables": ["TempSensor_Run10ms", "FanCtrl_Run10ms", "FanAct_Run10ms"]},
+    {"name": "Task_100ms", "period_ms": 100, "priority": 1,
+     "runnables": ["FanDiag_Run100ms"]}
+  ]
+}

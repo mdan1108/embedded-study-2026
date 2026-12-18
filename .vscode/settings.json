@@ -1,0 +1,10 @@
+{
+    // Tắt gợi ý code để tự luyện
+    "editor.inlineSuggest.enabled": false,
+    "github.copilot.enable": { "*": false },
+    "editor.quickSuggestions": { "other": false, "comments": false, "strings": false },
+    "editor.suggestOnTriggerCharacters": false,
+    "editor.wordBasedSuggestions": "off",
+    "editor.parameterHints.enabled": false,
+    "C_Cpp.autocomplete": "disabled"
+}
