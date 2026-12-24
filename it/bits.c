@@ -3,7 +3,8 @@
  */
 #include <stdint.h>
 #include <stdbool.h>
-
+#include <stdio.h>
+scanf ()
 uint32_t bit_set(uint32_t x, unsigned n)    
 { 
     x |= (1U << n);  

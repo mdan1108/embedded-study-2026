@@ -1,0 +1,8 @@
+*.o
+*.elf
+*.hex
+*.bin
+*.map
+*.su
+*.dump
+*.ctu-info

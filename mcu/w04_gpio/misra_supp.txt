@@ -1,0 +1,7 @@
+# Deviation D1 (Rule 11.4): truy cap thanh ghi ngoai vi bat buoc doi dia chi so sang con tro.
+# Chi cho phep trong cac file driver va file vi du dung thanh ghi truc tiep.
+misra-c2012-11.4:mcal/Port_Reg.h
+misra-c2012-11.4:mcal/Port.c
+misra-c2012-11.4:mcal/Dio.c
+misra-c2012-11.4:main_reg.c
+misra-c2012-11.4:main_mcal.c
