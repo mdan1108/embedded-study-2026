@@ -1,0 +1,11 @@
+# Dung voi APP=clk. Chay 1 giay ao roi doc lai clock firmware tinh ra.
+include @w05.resc
+emulation RunFor "1"
+echo "Sysclk, Hclk, Pclk1, Pclk2 (Hz), g_clock_ok, g_ms, SysTick LOAD:"
+sysbus ReadDoubleWord 0x20000000
+sysbus ReadDoubleWord 0x20000004
+sysbus ReadDoubleWord 0x20000008
+sysbus ReadDoubleWord 0x2000000c
+sysbus ReadByte 0x20000018
+sysbus ReadDoubleWord 0x2000001c
+sysbus ReadDoubleWord 0xE000E014

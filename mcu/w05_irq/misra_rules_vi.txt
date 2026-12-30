@@ -1,0 +1,35 @@
+Appendix A Summary of guidelines
+Rule 8.4 Required
+Bien hoac ham co lien ket ngoai phai co khai bao nhin thay duoc truoc khi dinh nghia (dat extern trong file .h)
+Rule 11.3 Required
+Khong ep kieu giua con tro toi hai kieu doi tuong khac nhau
+Rule 11.4 Advisory
+Khong nen ep kieu giua con tro va so nguyen
+Rule 11.6 Required
+Khong ep kieu giua con tro toi void va kieu so hoc
+Rule 12.2 Required
+So bit dich phai nho hon do rong kieu (theo essential type) cua toan hang ben trai
+Rule 12.3 Advisory
+Khong dung toan tu dau phay
+Rule 13.3 Advisory
+Bieu thuc co ++ hoac -- khong nen co them tac dung phu nao khac
+Rule 14.2 Required
+Vong for phai dung dang chuan: khoi tao, dieu kien, tang mot bien dem
+Rule 17.7 Required
+Gia tri tra ve cua ham khong phai void phai duoc dung, hoac ep sang (void)
+Rule 17.8 Advisory
+Khong nen sua tham so cua ham
+Rule 8.7 Advisory
+Bien hoac ham chi dung trong mot file thi nen khai bao static
+Rule 2.3 Advisory
+Khong nen khai bao kieu (typedef) ma khong dung toi
+Rule 2.5 Advisory
+Khong nen dinh nghia macro ma khong dung toi
+Rule 10.3 Required
+Khong gan gia tri sang kieu hep hon hoac khac loai (essential type), vi du gan unsigned int vao uint8
+Rule 10.7 Required
+Trong phep tinh hai toan hang, khong de toan hang phuc hop bi noi rong ngam sang kieu rong hon
+Rule 10.8 Required
+Khong ep ket qua cua bieu thuc phuc hop sang kieu rong hon hoac khac loai
+Rule 15.5 Advisory
+Ham chi nen co mot diem return o cuoi ham

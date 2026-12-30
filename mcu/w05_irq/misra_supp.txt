@@ -1,0 +1,25 @@
+# W05: danh sach "deviation" (lech chuan co ly do), giong cach lam o W04.
+# D1 (Rule 11.4, 11.5): truy cap thanh ghi ngoai vi bat buoc doi dia chi so sang con tro.
+#     Chi cho phep trong file driver MCAL va file dinh nghia thanh ghi.
+misra-c2012-11.4:mcal/Mcu_Reg.h
+misra-c2012-11.4:mcal/Nvic_Reg.h
+misra-c2012-11.4:mcal/Mcu.c
+misra-c2012-11.4:mcal/Icu.c
+misra-c2012-11.4:main_irq.c
+misra-c2012-11.5:mcal/Mcu_Reg.h
+misra-c2012-11.5:mcal/Mcu.c
+# D2 (Rule 8.4, 8.7): bien g_... de toan cuc, khong static, de GDB va Renode doc duoc theo ten.
+#     Ban that se doi thanh static va doc qua ham.
+misra-c2012-8.4:main_irq.c
+misra-c2012-8.7:main_irq.c
+misra-c2012-8.7:mcal/Mcu.c
+misra-c2012-8.7:mcal/Icu.c
+# D3 (Rule 2.5, 2.3): header dinh nghia du ca bit/kieu theo tai lieu, file nay chua dung het.
+misra-c2012-2.5
+misra-c2012-2.3
+# D4 (Rule 2.7): irq_util.h la ham asm, tham so duoc dung trong lenh asm ma cppcheck khong thay.
+misra-c2012-2.7:irq_util.h
+# Cac canh bao style khong phai MISRA
+unusedStructMember:mcal/Icu.c
+variableScope:mcal/Mcu.c
+missingIncludeSystem

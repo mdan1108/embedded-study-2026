@@ -1,0 +1,14 @@
+# Chay: renode --console -e "$elf=@<duong dan>/app.elf; include @renode/press_test.resc"
+# (tren Windows: mo Renode, go "cd @<thu muc project>" roi "include @renode/press_test.resc")
+include @w05.resc
+emulation RunFor "1"
+runMacro $press
+emulation RunFor "0.1"
+runMacro $release
+emulation RunFor "0.9"
+echo "g_ms, g_irq_count, g_press_count, g_loops, g_heartbeat (ban APP=irq/bug/NO_WFI):"
+sysbus ReadDoubleWord 0x20000000
+sysbus ReadDoubleWord 0x20000004
+sysbus ReadDoubleWord 0x20000008
+sysbus ReadDoubleWord 0x20000014
+sysbus ReadDoubleWord 0x20000018

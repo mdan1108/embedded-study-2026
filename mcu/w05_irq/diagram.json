@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "author": "Dan",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-stm32-bluepill", "id": "bp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": -80, "left": 40, "attrs": { "color": "green", "bounce": "1" } },
+    { "type": "wokwi-logic-analyzer", "id": "logic1", "top": -90, "left": 220, "attrs": {} }
+  ],
+  "connections": [
+    [ "btn1:1.l", "bp:A0", "green", [] ],
+    [ "btn1:2.l", "bp:GND.1", "black", [] ],
+    [ "logic1:D0", "bp:A1", "orange", [] ],
+    [ "logic1:D1", "bp:C13", "blue", [] ],
+    [ "logic1:D2", "bp:A0", "green", [] ],
+    [ "logic1:GND", "bp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}

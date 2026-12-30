@@ -1,0 +1,5 @@
+[wokwi]
+version = 1
+firmware = 'app.hex'
+elf = 'app.elf'
+gdbServerPort = 3333
