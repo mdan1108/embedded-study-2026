@@ -8,6 +8,21 @@
       "servertype": "external",
       "gdbTarget": "localhost:3333",
       "executable": "${workspaceFolder}/app.elf",
+      "gdbPath": "arm-none-eabi-gdb",
+      "overrideAttachCommands": []
+    },
+    {
+      "name": "Blue Pill that (OpenOCD + ST-Link)",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "openocd",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/app.elf",
+      "configFiles": [
+        "interface/stlink.cfg",
+        "target/stm32f1x.cfg"
+      ],
+      "runToEntryPoint": "main",
       "gdbPath": "arm-none-eabi-gdb"
     }
   ]

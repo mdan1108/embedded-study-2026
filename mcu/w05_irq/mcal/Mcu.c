@@ -1,7 +1,9 @@
 #include "Mcu.h"
 #include "Mcu_Reg.h"
 
-#define MCU_HSE_TIMEOUT   0x500U     /* giong HSE_STARTUP_TIMEOUT cua SPL */
+#ifndef MCU_HSE_TIMEOUT
+#define MCU_HSE_TIMEOUT   0x500U     /* giong HSE_STARTUP_TIMEOUT cua SPL; doi bang EXTRA=-DMCU_HSE_TIMEOUT=... */
+#endif
 #define MCU_SWS_TIMEOUT   0x500U
 
 volatile uint32 g_mcu_hse_wait;

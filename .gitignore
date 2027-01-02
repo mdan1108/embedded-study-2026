@@ -5,4 +5,7 @@
 *.hex
 *.bin
 *.map
+*.exe
+*.zip
+*.vcd
 build/
