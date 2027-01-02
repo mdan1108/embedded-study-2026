@@ -1,0 +1,30 @@
+Chay project nay tren Blue Pill that voi ST-Link V2
+====================================================
+
+1. Noi day (rut USB cua Blue Pill ra, chi cap nguon tu ST-Link):
+     ST-Link V2      Blue Pill (4 chan o dau board)
+     3.3V        ->  3.3
+     SWDIO       ->  DIO   (PA13)
+     SWCLK       ->  CLK   (PA14)
+     GND         ->  GND
+   Khong noi chan 5V cua ST-Link. Hai jumper BOOT0 va BOOT1 de o vi tri 0.
+   Doc ten chan in tren vo ST-Link: moi hang ST-Link nhai xep chan khac nhau.
+
+2. Build va nap:
+     make            (hoac make APP=... voi W04, W05)
+     make flash      -> phai thay "** Verified OK **" va "** Resetting Target **"
+   Chip nhai bao "UNEXPECTED idcode": make flash CLONE=1
+
+3. Debug bang GDB (giong het Wokwi, chi khac cho chay GDB server):
+     Terminal 1:  make ocd          (de nguyen, khong tat)
+     Terminal 2:  arm-none-eabi-gdb app.elf
+                  (gdb) target remote :3333
+                  (gdb) monitor reset halt
+   Hoac nhanh:   arm-none-eabi-gdb -x board.gdb app.elf
+   VS Code: tab Run and Debug, chon "Blue Pill that (OpenOCD + ST-Link)", F5.
+
+4. Khac voi mo phong:
+   - RAM luc bat nguon la gia tri rac, khong phai 0.
+   - Thanh ghi ngoai vi (RCC, GPIO, EXTI...) doc ra gia tri that.
+   - Toi da 6 breakpoint va 4 watchpoint cung luc (FPB, DWT cua Cortex-M3).
+   - GDB "monitor reset halt" la reset that: .data, .bss chay lai tu dau.
